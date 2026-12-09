@@ -67,3 +67,65 @@ checks. Each release must link that commit and describe changes, upgrade
 implications and security impact, including known limits. GitHub source archives
 allow users to obtain the exact tagged tree; preserve all bundled licenses and
 upstream notices. Report defects against the source tag or full commit ID.
+
+## Review, rights and coding conventions
+
+Follow [governance](GOVERNANCE.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+Submit only work you have the right to license under this repository's MIT
+license; retain third-party notices and identify copied or generated material.
+Python follows PEP 8 and the repository's configured lint rules. Shell scripts
+must quote path and data arguments, check failures and keep execution explicit.
+Update interface documentation and changelog entries when behavior changes.
+Tests for new functionality and regression fixes are required unless the PR
+explains why automation is infeasible and supplies a reproducible alternative.
+Resolve new lint, compiler and analysis warnings before merging, or record a
+specific reviewed false-positive explanation. Do not disable safety checks to
+make CI pass. Keep test assertions enabled.
+
+## Source-build dependency update boundary
+
+The Renovate runner forbids package build-backend execution. The following inputs
+and generated locks must therefore be reviewed and regenerated together in the
+existing controlled build environment; this also applies to security updates.
+GitHub vulnerability alerts remain enabled. Independent build, test and CI
+dependencies retain their configured automatic update paths.
+
+- `requirements-core.in` and `requirements-core.txt`: the USB core tooling requires esptool 5.4.0 without a usable wheel.
+
+Use the existing regeneration command for each pair, then run its current CI
+validation before accepting the source and lock together:
+
+```sh
+uv pip compile requirements-core.in --generate-hashes --universal --python-version=3.12 --output-file=requirements-core.txt
+```
+
+Do not make the shared update runner execute source builds to bypass this
+boundary. Requalify native ownership only when the complete pinned dependency
+closure can be resolved without build-backend execution.
+
+## Security fixes for manually maintained locks
+
+For a direct or transitive advisory in the manually maintained environment,
+identify the affected package and the advisory's fixed version range. A plain
+lock regeneration may retain the existing transitive pin. Replace
+`AFFECTED_PACKAGE` below with the advisory's package name and request its update
+explicitly in the existing reviewed build environment:
+
+```sh
+uv pip compile requirements-core.in --generate-hashes --universal --python-version=3.12 --output-file=requirements-core.txt --upgrade-package AFFECTED_PACKAGE
+```
+
+Review any direct or parent constraint that prevents selection of a fixed
+release; qualify that constraint change together with the lock. Preserve the
+documented interpreter, platform, hash and build-isolation requirements.
+Check the resulting affected-package versions against the advisory's affected
+and fixed ranges in every applicable Python/platform marker branch and every
+coupled lock or export. A successful resolver exit alone is not proof of a fix.
+If no compatible fixed resolution exists, keep the advisory open and document
+the blocker instead of marking it remediated.
+
+Preserve Python 3.12 and the separate core/radio/HA environments. Run the existing core dependency installation and synthetic checks; this qualification does not authorize flashing hardware.
+
+Run the repository's complete existing dependency, runtime and CI qualification
+before merging the source constraints and generated files together. GitHub
+vulnerability alerts remain enabled for these manually maintained units.
