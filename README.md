@@ -1,5 +1,7 @@
 # SLZB-06 recovery notes and tools
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15560/badge)](https://www.bestpractices.dev/projects/15560)
+
 [![Fuzzing: RC only](https://img.shields.io/badge/Fuzzing-RC%20only-blue)](docs/fuzzing.md)
 
 Practical recovery, backups, firmware upgrades, and troubleshooting for the
@@ -27,6 +29,9 @@ The exact cause of the GS110TP path failure was not isolated. Read the separate
 firmware, network, and live-response checkpoints before choosing a procedure.
 
 ## Start here
+
+**Ordinary core update with working USB?** Use the official **[SMLIGHT browser updater](https://smlight.tech/flasher)** and the [short browser guide](docs/browser-core-update.md). The longer recovery runbook below is for preserving and recovering an existing installation, including legacy partition and USB-transfer failures.
+
 
 **[Follow the complete upgrade and recovery runbook](docs/upgrade-runbook.md).**
 It puts the entire route in order: identify → back up → understand the failed
@@ -164,7 +169,7 @@ OTA image. Our [core partition analysis](docs/core-firmware.md) determines what
 can actually be written on the legacy unit.
 
 [SVG files, editable HTML sources, and regeneration instructions](docs/diagrams/README.md)
-use the requested light **diagram-design** style. Source revisions and the
+use a consistent light visual style. Source revisions and the
 boundary between research and hardware evidence are recorded in
 [sources](docs/sources.md#hello-zigbee-world-field-guide).
 
@@ -178,14 +183,14 @@ flashes firmware.
 
 For firmware downloads, use CPython with its standard verified HTTPS defaults
 and OpenSSL security level 2 or higher. Run the
-[TLS runtime check](docs/security-design.md#firmware-downloader-https-profile)
+[TLS runtime check](docs/security-design.md#verified-httpswss-host-profiles)
 with the same interpreter before downloading. Keep that runtime updated; do not
 lower its TLS security settings to accept a weak server certificate.
 
 Use the same verified TLS profile for HTTPS coordinator URLs and Home Assistant
 HTTPS/WSS access. Install the hash-locked Home Assistant dependencies and check
 that virtual environment's interpreter; see the
-[Home Assistant and coordinator profile](docs/security-design.md#home-assistant-and-coordinator-httpswss-profile).
+[Home Assistant and coordinator profile](docs/security-design.md#verified-httpswss-host-profiles).
 Plain HTTP recovery remains limited to an isolated trusted network.
 
 ```sh
@@ -260,3 +265,11 @@ tests and documentation. See [RELEASING.md](RELEASING.md) for the shared pipelin
 and [fuzzing](docs/fuzzing.md) for coverage, limits and reproduction. Archives do
 not contain firmware or private backups. Their acceptance checks do not flash
 hardware or replace the device-specific recovery checklist.
+
+## Project policies
+
+Docs index: [docs/README.md](docs/README.md).
+
+[Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) ·
+[Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) ·
+[Roadmap](ROADMAP.md) · [Quality evidence](docs/quality.md)
