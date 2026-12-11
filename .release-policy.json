@@ -8,7 +8,8 @@
   "validation_workflows": [
     "ci.yml",
     "codeql.yml",
-    "dependency-review.yml"
+    "dependency-review.yml",
+    "toolkit-drift.yml"
   ],
   "artifact_pattern": "release-assets*",
   "local_checks": [
@@ -25,7 +26,7 @@
   "versioning": {
     "schema": 1,
     "promotion": "promote-bytes",
-    "toolkit_revision": "8c0743a8db82adb291eee77cbe4d9bfd07218ee3",
+    "toolkit_revision": "28ff8fea84401c9b85446eafa3332af1b6d4f7db",
     "files": [
       {
         "path": "SOURCE_VERSION",
@@ -46,7 +47,7 @@
     ]
   },
   "fuzzing": {
-    "toolkit_ref": "3807731e436820adb0ea705d3e5d741012d60046"
+    "toolkit_ref": "28ff8fea84401c9b85446eafa3332af1b6d4f7db"
   },
   "change_scope": {
     "documentation_paths": [
