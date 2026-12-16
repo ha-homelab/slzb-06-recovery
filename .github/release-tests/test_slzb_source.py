@@ -65,7 +65,6 @@ class SourceDistributionTests(unittest.TestCase):
         self.command(
             sys.executable,
             "scripts/version_plan.py",
-            "scripts/version_state.py",
             "sync",
             "--plan",
             ".release-plan.json",
